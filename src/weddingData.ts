@@ -98,9 +98,31 @@ export const weddingData = {
     intro:
       "Pedimos um visual elegante, confortável para a celebração e alinhado à atmosfera romântica da noite.",
     tips: [
-      "Tons sóbrios, burgundy e dourado combinam com a festa.",
+      "Tons sóbrios combinam com a festa.",
       "Evite branco, off-white e tons próximos ao vestido da noiva.",
       "O clima de Manaus pede tecidos leves. Salto e paletó são bem-vindos, mas o mais importante é se sentir bem.",
+    ],
+    /** Cores do Manual dos Padrinhos (Canva). */
+    palettes: [
+      {
+        title: "Madrinhas",
+        text: "Vestido vermelho vinho, no modelo em que você se sentir confortável e linda.",
+        colors: [
+          { name: "Vinho", hex: "#4a1219" },
+          { name: "Marsala", hex: "#7b1e2b" },
+          { name: "Vermelho", hex: "#a8262d" },
+        ],
+      },
+      {
+        title: "Padrinhos",
+        text: "Colete e calça creme, camisa branca, gravata vermelha e sapato preto.",
+        colors: [
+          { name: "Creme", hex: "#c9ad80" },
+          { name: "Branco", hex: "#ffffff" },
+          { name: "Vermelho", hex: "#a8262d" },
+          { name: "Preto", hex: "#111111" },
+        ],
+      },
     ],
   },
 
