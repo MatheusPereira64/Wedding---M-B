@@ -75,7 +75,7 @@ Altere ali:
 
 A base é a planilha do Google, e o site lê e grava nela por um Apps Script ([`apps-script/Code.gs`](apps-script/Code.gs)). Itens, valores, links e status são editados na própria planilha. A publicação está no [DEPLOY.md](DEPLOY.md#5-lista-de-presentes).
 
-Os QR Codes do site abrem a planilha, cujo endereço está em [`server/data/gifts.json`](server/data/gifts.json). Enquanto `gifts.apiUrl` em `src/weddingData.ts` estiver vazio, o site mostra só esse QR Code e o botão da planilha.
+O QR Code no fim da vitrine abre a própria vitrine no celular. Se `gifts.apiUrl` em `src/weddingData.ts` ficar vazio, o site mostra no lugar o QR Code e o botão da planilha, cujo endereço está em [`server/data/gifts.json`](server/data/gifts.json).
 
 ### Confirmações de presença (RSVP)
 

@@ -180,8 +180,9 @@
   margin-top: var(--space-5);
 }
 
+/* Só faz sentido em telas maiores: no celular a pessoa já está nele. */
 .qrBand {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: var(--space-5);
@@ -416,6 +417,10 @@
 }
 
 @media (min-width: 640px) {
+  .qrBand {
+    display: flex;
+  }
+
   .section .sheet {
     margin: auto;
     width: min(27rem, calc(100% - 2rem));

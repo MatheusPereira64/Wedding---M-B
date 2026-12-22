@@ -76,14 +76,15 @@ A planilha continua sendo a base dos dados. O site lê e grava nela por um Apps 
 
 Se alterar o script depois, use **Implantar → Gerenciar implantações → editar → Nova versão**. Assim o endereço continua o mesmo.
 
-### QR Codes
+### Convites impressos
 
-Os QR Codes do site abrem direto a planilha. Para que eles e os convites impressos continuem funcionando:
+O QR Code dos convites abre a planilha, e a aba "Escolher presente" leva o convidado ao site. Para esse caminho continuar funcionando:
 
-1. **Mantenha a planilha aberta** para quem tem o link e não a restrinja.
-2. **Não apague a pasta do Drive nem tire a planilha dela**, porque convites impressos com o QR da pasta chegam à lista por esse caminho.
+1. **Mantenha a planilha aberta como "Leitor"** para quem tem o link.
+2. **Não apague a pasta do Drive nem tire a planilha dela**, porque há convites com o QR da pasta.
+3. **Deixe só a aba "Escolher presente" visível.** Para editar a lista, abra "Lista de Presentes" em **Exibir → Páginas ocultas** e oculte de novo ao terminar.
 
-Reservas feitas no site e na planilha ficam no mesmo lugar. Como a planilha é aberta, quem a acessa vê a coluna "Reservado por".
+Abas ocultas não são uma proteção completa: alguém com conhecimento técnico ainda pode ler a coluna "Reservado por".
 
 ### Gerenciar a lista
 

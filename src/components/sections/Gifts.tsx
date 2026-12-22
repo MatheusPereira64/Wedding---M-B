@@ -74,12 +74,13 @@ function GiftImage({ src }: { src: string }) {
   );
 }
 
-function SheetQrCode() {
+/** Para quem está no computador continuar no celular, onde costuma comprar. */
+function PhoneQrCode() {
   return (
     <aside className={styles.qrBand}>
       <div className={styles.qrWrap}>
         <QRCodeSVG
-          value={sheetListUrl}
+          value={`${weddingData.seo.url}#presentes`}
           size={112}
           bgColor="#ffffff"
           fgColor="#5C1520"
@@ -89,8 +90,8 @@ function SheetQrCode() {
         />
       </div>
       <div>
-        <h3>Prefere ver na planilha?</h3>
-        <p>Aponte a câmera para o QR Code e abra a mesma lista no Google Planilhas.</p>
+        <h3>Prefere abrir no celular?</h3>
+        <p>Aponte a câmera para o QR Code e continue por lá.</p>
       </div>
     </aside>
   );
@@ -263,7 +264,7 @@ function Showcase() {
         </div>
       ) : null}
 
-      <SheetQrCode />
+      <PhoneQrCode />
 
       <GiftSheet
         gift={selected}

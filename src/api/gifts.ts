@@ -49,7 +49,7 @@ const API_URL = import.meta.env.VITE_GIFTS_API_URL?.trim() || weddingData.gifts.
 
 export const isGiftsApiConfigured = Boolean(API_URL);
 
-/** Planilha aberta no Drive: é o destino dos QR Codes do site. */
+/** Planilha aberta no Drive. O site só a usa se o script não estiver configurado. */
 export const sheetListUrl = (giftsData as { url: string }[])[0]?.url ?? "";
 
 /** A planilha pode ser editada à mão, então só aceita endereços http(s). */
