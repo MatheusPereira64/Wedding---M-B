@@ -300,7 +300,7 @@ export const weddingData = {
     title: "Matheus & Brena | Nosso Casamento",
     description:
       "Estamos muito felizes em compartilhar esse momento especial com você. Confira todos os detalhes do nosso casamento.",
-    url: "https://matheus-e-brena.example",
+    url: "https://matheuspereira64.github.io/Wedding---M-B/",
   },
 } as const;
 
