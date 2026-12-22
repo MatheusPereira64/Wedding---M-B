@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matheus e Brena//Casamento//PT-BR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:casamento-20270326@matheuspereira64.github.io
+DTSTAMP:20261222T000000Z
+DTSTART:20270326T220000Z
+DTEND:20270327T030000Z
+SUMMARY:Casamento Matheus & Brena
+LOCATION:Maison Myrla Eventos\, Rua Barão de Indaiá\, 1434\, Flores\, 
+ Manaus - AM
+DESCRIPTION:Chegada até 17:40. Detalhes no site: https://matheuspereira64.
+ github.io/Wedding---M-B/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Casamento Matheus & Brena amanhã
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

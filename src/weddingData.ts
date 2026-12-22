@@ -65,6 +65,7 @@ export const weddingData = {
   closingQuote:
     "Mal podemos esperar para celebrar esse momento ao lado de vocês.",
 
+  /** Se mudar a data ou o local, atualize também public/casamento.ics. */
   dateISO: "2027-03-26T18:00:00-04:00",
   dateLabel: "26.03.2027",
   dateLong: "26 de março de 2027",
@@ -311,6 +312,25 @@ export function mapsUrl(query: string) {
 /** Monta um srcset de uma URL do Unsplash trocando o parâmetro `w=`. */
 export function srcSet(url: string, widths: number[]) {
   return widths.map((w) => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(", ");
+}
+
+export function wazeUrl(query: string) {
+  return `https://waze.com/ul?q=${encodeURIComponent(query)}&navigate=yes`;
+}
+
+/** Link que abre o Google Agenda com o evento preenchido. */
+export function googleCalendarUrl() {
+  const start = new Date(weddingData.dateISO);
+  const end = new Date(start.getTime() + weddingData.durationHours * 3_600_000);
+  const stamp = (date: Date) => date.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `Casamento ${weddingData.names}`,
+    dates: `${stamp(start)}/${stamp(end)}`,
+    details: `Chegada até ${weddingData.arrivalLabel}. Detalhes: ${weddingData.seo.url}`,
+    location: `${weddingData.venue.name}, ${weddingData.venue.fullAddress}`,
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
 }
 
 export function mapsEmbed(query: string) {
