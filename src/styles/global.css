@@ -116,6 +116,26 @@ p {
   margin-inline: auto;
 }
 
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 60;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-burgundy);
+  color: var(--color-ivory);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+section [id],
 section[id] {
   scroll-margin-top: var(--nav-height);
 }

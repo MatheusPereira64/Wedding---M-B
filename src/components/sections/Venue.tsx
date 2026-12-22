@@ -1,4 +1,4 @@
-import { mapsEmbed, mapsUrl, weddingData } from "../../weddingData";
+import { googleCalendarUrl, mapsEmbed, mapsUrl, weddingData } from "../../weddingData";
 import { Button } from "../ui/Button";
 import { FadeIn } from "../ui/FadeIn";
 import styles from "./Venue.module.css";
@@ -23,8 +23,15 @@ export function Venue() {
             </p>
             <p className={styles.address}>{venue.fullAddress}</p>
             <Button href={mapsUrl(venue.mapsQuery)} className={styles.cta}>
-              Como chegar
+              Abrir no Google Maps
             </Button>
+            <p className={styles.calendar}>
+              <span>Salvar na agenda:</span>
+              <a href={googleCalendarUrl()} target="_blank" rel="noopener noreferrer">
+                Google
+              </a>
+              <a href={`${import.meta.env.BASE_URL}casamento.ics`}>iPhone ou Outlook</a>
+            </p>
             <ul className={styles.notes}>
               <li>
                 <strong>Estacionamento</strong>
@@ -33,10 +40,6 @@ export function Venue() {
               <li>
                 <strong>Acessibilidade</strong>
                 <span>{venue.accessibility}</span>
-              </li>
-              <li>
-                <strong>Informações adicionais</strong>
-                <span>{venue.extra}</span>
               </li>
             </ul>
           </div>

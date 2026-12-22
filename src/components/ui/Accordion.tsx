@@ -41,6 +41,11 @@ export function Accordion({ items }: Props) {
             >
               <div>
                 <p>{item.answer}</p>
+                {item.link ? (
+                  <a className={styles.more} href={`#${item.link.id}`}>
+                    {item.link.label}
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>

@@ -5,10 +5,10 @@ import styles from "./FAQ.module.css";
 
 export function FAQ() {
   return (
-    <section className="section">
+    <section id="duvidas" className="section">
       <FadeIn>
         <header className={styles.header}>
-          <h2>Perguntas frequentes</h2>
+          <h2>Dúvidas frequentes</h2>
           <span className="ornament" />
         </header>
       </FadeIn>

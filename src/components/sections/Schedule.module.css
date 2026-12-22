@@ -19,7 +19,6 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1rem;
   max-width: 40rem;
   margin-inline: auto;
 }

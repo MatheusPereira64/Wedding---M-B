@@ -40,3 +40,23 @@
   font-style: italic;
   opacity: 0.78;
 }
+
+.top,
+.admin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  font-size: var(--text-small);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.top {
+  margin-bottom: var(--space-4);
+}
+
+.admin {
+  margin-top: var(--space-3);
+  opacity: 0.78;
+}

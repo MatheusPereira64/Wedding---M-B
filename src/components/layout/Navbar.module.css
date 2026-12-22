@@ -65,9 +65,11 @@
 
 .link,
 .drawerLink {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   padding: 0.4rem 0.7rem;
-  font-size: 0.78rem;
+  font-size: var(--text-label);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: inherit;
@@ -89,30 +91,40 @@
   }
 }
 
-.admin {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-left: auto;
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-left: var(--space-3);
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius);
   color: inherit;
-  opacity: 0.72;
-  transition: opacity var(--dur-fast) ease;
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
 }
 
-.admin svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
+/* Depois do Hero o botão ganha a cor da ação; sobre a foto, segue o contorno dourado. */
+.solid .cta {
+  background: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  color: var(--color-ivory);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .admin:hover {
-    opacity: 1;
+  .cta:hover {
+    background: rgba(196, 165, 116, 0.16);
+  }
+
+  .solid .cta:hover {
+    background: var(--color-burgundy-deep);
   }
 }
 
@@ -175,8 +187,7 @@
 
 .drawerLink {
   width: 100%;
-  text-align: left;
-  padding: 0.95rem 1.25rem;
+  padding: 0.7rem 1.25rem;
   font-family: var(--font-serif);
   font-size: 1.15rem;
   letter-spacing: 0.08em;
@@ -184,7 +195,18 @@
   border-bottom: 0;
 }
 
-@media (min-width: 1080px) {
+.drawerActive {
+  opacity: 1;
+  color: var(--color-burgundy);
+  box-shadow: inset 3px 0 0 var(--color-gold);
+}
+
+.drawerCta {
+  min-height: 48px;
+  margin: var(--space-3) 1.25rem 0;
+}
+
+@media (min-width: 1200px) {
   .desktop {
     display: flex;
   }
@@ -201,7 +223,7 @@
   }
 }
 
-/* Telas muito estreitas (320px): logo menor para caber com os dois botões. */
+/* Telas muito estreitas (320px): logo menor para caber com o botão do menu. */
 @media (max-width: 359px) {
   .bar {
     gap: var(--space-2);

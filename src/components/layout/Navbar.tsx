@@ -3,7 +3,8 @@ import { weddingData, type NavId } from "../../weddingData";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
 import styles from "./Navbar.module.css";
 
-const ids = weddingData.nav.map((item) => item.id);
+// "inicio" entra só na observação: com o Hero na tela, nenhum item fica marcado.
+const ids: NavId[] = ["inicio", ...weddingData.nav.map((item) => item.id)];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +35,7 @@ export function Navbar() {
       }
       if (event.key !== "Tab") return;
       // Com o menu aberto, o foco circula entre o botão e os links do menu.
-      const links = [...document.querySelectorAll<HTMLElement>("#menu-mobile button")];
+      const links = [...document.querySelectorAll<HTMLElement>("#menu-mobile a")];
       const last = links[links.length - 1];
       if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault();
@@ -51,12 +52,14 @@ export function Navbar() {
     };
   }, [open]);
 
-  const go = (id: NavId) => {
-    setOpen(false);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-    window.history.replaceState(null, "", `#${id}`);
-  };
+  // A confirmação é a ação principal: vira botão, separada dos links.
+  const rsvp = weddingData.nav.find((item) => item.id === "rsvp");
+  const links = weddingData.nav.filter((item) => item.id !== "rsvp");
+  const linkProps = (id: NavId) => ({
+    href: `#${id}`,
+    "aria-current": active === id ? ("location" as const) : undefined,
+    onClick: () => setOpen(false),
+  });
 
   return (
     <>
@@ -67,28 +70,21 @@ export function Navbar() {
             Matheus <span>&</span> Brena
           </a>
           <nav className={styles.desktop} aria-label="Principal">
-            {weddingData.nav.map((item) => (
-              <button
+            {links.map((item) => (
+              <a
                 key={item.id}
                 className={`${styles.link} ${active === item.id ? styles.active : ""}`}
-                aria-current={active === item.id ? "true" : undefined}
-                onClick={() => go(item.id)}
+                {...linkProps(item.id)}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
+            {rsvp ? (
+              <a className={styles.cta} {...linkProps(rsvp.id)}>
+                {rsvp.label}
+              </a>
+            ) : null}
           </nav>
-          <a
-            className={styles.admin}
-            href={`${import.meta.env.BASE_URL}admin.html`}
-            aria-label="Área dos noivos"
-            title="Área dos noivos"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <rect x="5" y="10.5" width="14" height="10" rx="1.5" />
-              <path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" />
-            </svg>
-          </a>
           <button
             ref={burgerRef}
             className={`${styles.burger} ${open ? styles.burgerOpen : ""}`}
@@ -108,16 +104,20 @@ export function Navbar() {
           inert={!open}
         >
           <nav className={styles.drawerInner} aria-label="Menu">
-            {weddingData.nav.map((item) => (
-              <button
+            {links.map((item) => (
+              <a
                 key={item.id}
-                className={`${styles.drawerLink} ${active === item.id ? styles.active : ""}`}
-                aria-current={active === item.id ? "true" : undefined}
-                onClick={() => go(item.id)}
+                className={`${styles.drawerLink} ${active === item.id ? styles.drawerActive : ""}`}
+                {...linkProps(item.id)}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
+            {rsvp ? (
+              <a className={`${styles.cta} ${styles.drawerCta}`} {...linkProps(rsvp.id)}>
+                {rsvp.label}
+              </a>
+            ) : null}
           </nav>
         </div>
       </header>

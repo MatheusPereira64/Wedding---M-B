@@ -59,3 +59,36 @@ npm run build          # gera docs/ (preview: npm run preview → /Wedding---M-B
 
 Com `VITE_EMAILJS_*` no `.env`, o RSVP usa EmailJS mesmo em `npm run dev`.
 Sem elas, em desenvolvimento o formulário continua a usar `POST /api/rsvp` (Express).
+
+## 5. Lista de presentes
+
+A planilha continua sendo a base dos dados. O site lê e grava nela por um Apps Script publicado na conta Google dos noivos.
+
+### Publicar o script
+
+1. Na planilha, adicione uma coluna chamada **Imagem** à direita de "Observação" e cole nela o endereço da foto de cada item. Também valem as fórmulas `=IMAGE("...")` e, na coluna de link, `=HYPERLINK("...";"Ver presente")`. Item sem foto mostra as iniciais do casal.
+2. Abra **Extensões → Apps Script**, apague o conteúdo do editor, cole o de [`apps-script/Code.gs`](apps-script/Code.gs) e salve.
+3. Clique em **Implantar → Nova implantação**. Na engrenagem, escolha **App da Web**.
+4. Em **Executar como**, escolha **Eu**. Em **Quem pode acessar**, escolha **Qualquer pessoa**.
+5. Clique em **Implantar** e autorize. O Google pode mostrar um aviso de app não verificado, porque o script é seu: use **Avançado → Acessar**.
+6. Copie o endereço que termina em `/exec` e abra em uma aba. Deve aparecer um texto começando com `{"ok":true,"gifts":[`.
+7. Coloque o endereço em `gifts.apiUrl`, em `src/weddingData.ts`, e publique o site.
+
+Se alterar o script depois, use **Implantar → Gerenciar implantações → editar → Nova versão**. Assim o endereço continua o mesmo.
+
+### QR Codes
+
+Os QR Codes do site abrem direto a planilha. Para que eles e os convites impressos continuem funcionando:
+
+1. **Mantenha a planilha aberta** para quem tem o link e não a restrinja.
+2. **Não apague a pasta do Drive nem tire a planilha dela**, porque convites impressos com o QR da pasta chegam à lista por esse caminho.
+
+Reservas feitas no site e na planilha ficam no mesmo lugar. Como a planilha é aberta, quem a acessa vê a coluna "Reservado por".
+
+### Gerenciar a lista
+
+Tudo é feito na planilha, na aba "Lista de Presentes":
+
+- **Liberar uma reserva:** mude o Status para `Disponível` e apague "Reservado por".
+- **Adicionar um item:** preencha uma nova linha, com um número novo em "Nº". Sem "Link de compra", o item é oferecido por PIX.
+- **Não renomeie** a aba nem os títulos das colunas, porque o script os procura pelo nome.

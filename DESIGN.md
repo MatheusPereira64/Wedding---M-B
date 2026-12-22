@@ -187,7 +187,7 @@ Coluna única no celular, com gutter de 1.25rem que respeita as safe areas; cont
 
 O bloco de título (eyebrow, título, filete, subtítulo) fica sempre a 2.5rem do conteúdo. Cartões irmãos ficam a 0.75rem uns dos outros. Toda medida vem da escala de espaçamento (0.25 a 6.5rem).
 
-A ordem da página serve à pergunta do convidado: quem, quando e onde; programação; confirmar; presentear; e só depois história, galeria e o casal. O menu completo aparece a partir de 1080px; abaixo disso, menu hambúrguer e uma barra fixa "Confirmar presença" entre o Hero e o RSVP.
+A ordem da página serve à pergunta do convidado: quem, quando e onde; programação e traje; confirmar; presentear; dúvidas; e só depois história, o casal e galeria. No menu, "Confirmar presença" é o único botão; a área dos noivos fica no rodapé. O menu completo aparece a partir de 1200px; abaixo disso, menu hambúrguer e uma barra fixa "Confirmar presença" entre o Hero e o RSVP.
 
 ## Elevation & Depth
 
@@ -227,7 +227,7 @@ Românticos e acolhedores sobre uma base de papelaria contida: o calor aparece n
 - **Error:** contorno burgundy com mensagem abaixo do campo (0.9375rem, peso 500), ligada por aria-describedby; o foco vai para o primeiro erro.
 
 ### Navigation
-Transparente sobre o Hero e papel marfim translúcido depois da rolagem. Links em caixa alta (0.78rem) com filete dourado sob o ativo. No celular, menu que desce da barra com links em Playfair; Esc fecha e o foco circula dentro dele.
+Transparente sobre o Hero e papel marfim translúcido depois da rolagem. Links em caixa alta (0.8125rem) com filete dourado sob o ativo. No celular, menu que desce da barra com links em Playfair; Esc fecha e o foco circula dentro dele.
 
 ### Barra de confirmação (Signature Component)
 Pílula burgundy fixa no rodapé da tela, só no celular, visível entre o fim do Hero e a chegada ao RSVP. Entra em 240ms e sai em 180ms; com movimento reduzido, só aparece e some.

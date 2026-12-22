@@ -1,25 +1,100 @@
-.header {
-  text-align: center;
+.card {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 60rem;
+  margin: var(--space-8) auto 0;
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-ivory);
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius);
+}
+
+.card h3 {
+  font-size: var(--text-h3);
 }
 
 .intro {
-  max-width: 34rem;
-  margin: 1rem auto 0;
+  margin-top: var(--space-3);
   color: var(--color-text-muted);
 }
 
 .tips {
   list-style: none;
-  margin: var(--space-header) auto 0;
+  margin: 0;
   padding: 0;
-  display: grid;
-  gap: var(--space-stack);
-  max-width: 38rem;
 }
 
 .tips li {
-  padding: var(--space-4) var(--space-5);
-  text-align: center;
-  border: 1px solid var(--color-beige);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-beige);
   color: var(--color-text-muted);
+}
+
+.tips li:last-child {
+  padding-bottom: 0;
+}
+
+.palettes {
+  display: grid;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-gold);
+}
+
+.palette h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-h4);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.palette p {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.swatches {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.swatches li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  min-width: 3.5rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.swatch {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-beige);
+  border-radius: 50%;
+}
+
+@media (min-width: 800px) {
+  .palettes {
+    grid-column: 1 / -1;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-8);
+    padding-top: var(--space-6);
+  }
+
+  .card {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--space-8);
+    padding: var(--space-7);
+  }
+
+  .tips li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
 }

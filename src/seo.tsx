@@ -9,6 +9,7 @@ export function Seo() {
     startDate: weddingData.dateISO,
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
+    url: weddingData.seo.url,
     image: [weddingData.hero.image],
     location: {
       "@type": "Place",
