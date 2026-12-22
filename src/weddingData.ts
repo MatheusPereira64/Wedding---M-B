@@ -257,7 +257,7 @@ export const weddingData = {
     {
       question: "Existe lista de presentes?",
       answer:
-        "Sim. A lista está numa planilha do Google. Dá para abrir pelo botão ou pelo QR Code na seção de presentes.",
+        "Sim. A lista fica na seção de presentes deste site, com o link de cada item.",
     },
   ] satisfies FaqItem[],
 
@@ -273,9 +273,9 @@ export const weddingData = {
   gifts: {
     title: "Um presente para começar nossa nova história.",
     intro:
-      "A presença de vocês já é o maior presente. Se quiserem nos presentear, a lista está numa planilha do Google.",
-    listLabel: "Lista de presentes",
-    listText: "Escolha um presente para nos ajudar a construir nosso novo lar.",
+      "A presença de vocês já é o maior presente. Se quiserem nos presentear, escolham um item da lista.",
+    /** Endereço do Apps Script publicado (apps-script/Code.gs). Veja o DEPLOY.md. */
+    apiUrl: "" as string,
   },
 
   rsvp: {

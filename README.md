@@ -75,19 +75,9 @@ Altere ali:
 
 ### Lista de presentes
 
-Os links das lojas ficam em **[`server/data/gifts.json`](server/data/gifts.json)** (também embutidos no frontend para Pages).
+A base é a planilha do Google, e o site lê e grava nela por um Apps Script ([`apps-script/Code.gs`](apps-script/Code.gs)). Itens, valores, links e status são editados na própria planilha. A publicação está no [DEPLOY.md](DEPLOY.md#5-lista-de-presentes).
 
-```json
-{
-  "id": "lista-principal",
-  "title": "Lista de presentes",
-  "store": "Nome da loja",
-  "url": "https://...",
-  "description": "Escolha um presente para nos ajudar a construir nosso novo lar."
-}
-```
-
-Com `url` vazio, o site mostra “Link em breve”. Dá para adicionar várias listas no mesmo arquivo.
+Os QR Codes do site abrem a planilha, cujo endereço está em [`server/data/gifts.json`](server/data/gifts.json). Enquanto `gifts.apiUrl` em `src/weddingData.ts` estiver vazio, o site mostra só esse QR Code e o botão da planilha.
 
 ### Confirmações de presença (RSVP)
 

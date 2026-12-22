@@ -34,7 +34,8 @@ export function celebrate(origin: HTMLElement | null) {
     pointerEvents: "none",
     zIndex: "90",
   });
-  document.body.appendChild(canvas);
+  // Um <dialog> aberto fica acima de todo o resto: dentro dele as pétalas continuam visíveis.
+  (origin?.closest("dialog") ?? document.body).appendChild(canvas);
 
   const ctx = canvas.getContext("2d");
   if (!ctx) {
