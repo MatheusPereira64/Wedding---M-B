@@ -12,7 +12,7 @@ Guia completo de publicação: [`DEPLOY.md`](DEPLOY.md).
 
 1. **Hero** — foto, nomes, data e atalhos para RSVP e detalhes  
 2. **Contagem regressiva** — até o dia 26/03/2027  
-3. **Local** — endereço, mapa, Waze e “Salvar na agenda”  
+3. **Local** — endereço, mapa, Google Maps e “Salvar na agenda”  
 4. **Programação** — cerimônia, recepção, jantar, festa, encerramento e o traje  
 5. **RSVP** — formulário de confirmação (e-mail via EmailJS em produção)  
 6. **Presentes** — vitrine com reserva ligada à planilha + PIX  

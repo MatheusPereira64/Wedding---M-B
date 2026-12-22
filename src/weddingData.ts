@@ -323,10 +323,6 @@ export function srcSet(url: string, widths: number[]) {
   return widths.map((w) => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(", ");
 }
 
-export function wazeUrl(query: string) {
-  return `https://waze.com/ul?q=${encodeURIComponent(query)}&navigate=yes`;
-}
-
 /** Link que abre o Google Agenda com o evento preenchido. */
 export function googleCalendarUrl() {
   const start = new Date(weddingData.dateISO);
