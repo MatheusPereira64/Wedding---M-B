@@ -8,6 +8,7 @@
  * POST reserve  -> { id, name }                -> { ok: true, gift, token }
  * POST confirm  -> { id, token }               -> { ok: true, gift }
  * POST cancel   -> { id, token }               -> { ok: true, gift }
+ * POST delivery -> { id, token }               -> { ok: true, delivery }
  * Erros         -> { ok: false, error: "código", gift? }
  *
  * O Apps Script não permite definir o status HTTP, então o erro vai no corpo.
@@ -31,6 +32,12 @@ var COLUMNS = {
 
 var STATUS = { available: "Disponível", reserved: "Reservado", purchased: "Comprado" };
 
+/**
+ * Endereço de entrega, mostrado só a quem reservou. Fica nas propriedades do script,
+ * e não aqui, porque este arquivo é público no GitHub.
+ */
+var DELIVERY_PROPERTY = "ENDERECO_ENTREGA";
+
 function doGet() {
   return respond_(function () {
     var table = readTable_();
@@ -41,6 +48,7 @@ function doGet() {
 function doPost(e) {
   return respond_(function () {
     var body = JSON.parse(e.postData.contents);
+    if (body.action === "delivery") return delivery_(body); // só leitura: dispensa a trava
     var lock = LockService.getScriptLock();
     // A trava impede que duas pessoas reservem o mesmo item ao mesmo tempo.
     if (!lock.tryLock(15000)) return { ok: false, error: "busy" };
@@ -80,10 +88,7 @@ function setByOwner_(body, status) {
   if (!row) return { ok: false, error: "not_found" };
 
   var properties = PropertiesService.getScriptProperties();
-  var token = properties.getProperty(tokenKey_(row.id));
-  // Se os noivos liberaram o item na planilha, a reserva antiga deixa de valer.
-  var valid = token && token === String(body.token) && row.status !== STATUS.available;
-  if (!valid) return { ok: false, error: "forbidden", gift: toPublicGift_(row) };
+  if (!isOwner_(row, body.token)) return { ok: false, error: "forbidden", gift: toPublicGift_(row) };
 
   // Depois de comprado, desistir pelo site não libera mais o item.
   if (row.status === STATUS.purchased && status === STATUS.available) {
@@ -97,6 +102,20 @@ function setByOwner_(body, status) {
     writeRow_(table, row, status, row.reservedBy);
   }
   return { ok: true, gift: toPublicGift_(row) };
+}
+
+function delivery_(body) {
+  var row = findRow_(readTable_(), body.id);
+  if (!row) return { ok: false, error: "not_found" };
+  if (!isOwner_(row, body.token)) return { ok: false, error: "forbidden" };
+  var address = PropertiesService.getScriptProperties().getProperty(DELIVERY_PROPERTY);
+  return { ok: true, delivery: address || "" };
+}
+
+/** Se os noivos liberaram o item na planilha, a reserva antiga deixa de valer. */
+function isOwner_(row, token) {
+  var saved = PropertiesService.getScriptProperties().getProperty(tokenKey_(row.id));
+  return Boolean(saved) && saved === String(token) && row.status !== STATUS.available;
 }
 
 function readTable_() {

@@ -76,6 +76,10 @@ A planilha continua sendo a base dos dados. O site lê e grava nela por um Apps 
 
 Se alterar o script depois, use **Implantar → Gerenciar implantações → editar → Nova versão**. Assim o endereço continua o mesmo.
 
+### Endereço de entrega
+
+O endereço aparece só para quem reservou um item comprado em loja. Ele **não fica no código**, que é público, e sim no projeto do Apps Script: em **Configurações do projeto → Propriedades do script**, crie a propriedade `ENDERECO_ENTREGA` com o endereço completo em uma linha. Para trocar, basta editar o valor. Sem a propriedade, o site não mostra o bloco.
+
 ### Convites impressos
 
 O QR Code dos convites abre a planilha, e a aba "Escolher presente" leva o convidado ao site. Para esse caminho continuar funcionando:

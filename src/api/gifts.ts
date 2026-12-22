@@ -42,6 +42,7 @@ type ApiResponse = {
   gifts?: Gift[];
   gift?: Gift;
   token?: string;
+  delivery?: string;
 };
 
 /** O endereço do script é público. A variável de ambiente serve para testar localmente. */
@@ -96,4 +97,10 @@ export async function confirmGift(id: string, token: string) {
 export async function cancelGift(id: string, token: string) {
   const data = await post({ action: "cancel", id, token });
   return data.gift as Gift;
+}
+
+/** Endereço de entrega: o script só responde a quem tem o código da reserva. */
+export async function fetchDelivery(id: string, token: string) {
+  const data = await post({ action: "delivery", id, token });
+  return data.delivery ?? "";
 }

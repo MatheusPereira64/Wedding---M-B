@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   cancelGift,
   confirmGift,
+  fetchDelivery,
   GiftApiError,
   reserveGift,
   safeUrl,
@@ -49,6 +50,8 @@ export function GiftSheet({ gift, token, onClose, onGiftChange, onStale }: Props
   const [nameError, setNameError] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
+  const [delivery, setDelivery] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const open = gift !== null;
   const step = gift ? stepFor(gift, token) : null;
@@ -65,6 +68,34 @@ export function GiftSheet({ gift, token, onClose, onGiftChange, onStale }: Props
     setNameError("");
     if (step && step !== "reserve") headingRef.current?.focus();
   }, [step, gift?.id]);
+
+  const giftId = gift?.id;
+  const needsDelivery = step === "buy" && Boolean(gift && safeUrl(gift.url));
+
+  useEffect(() => {
+    setCopied(false);
+    if (!needsDelivery || !giftId || !token) return;
+    let active = true;
+    fetchDelivery(giftId, token)
+      .then((address) => {
+        if (active) setDelivery(address);
+      })
+      .catch(() => {
+        // Sem o endereço, a pessoa ainda consegue comprar e confirmar.
+      });
+    return () => {
+      active = false;
+    };
+  }, [needsDelivery, giftId, token]);
+
+  const copyDelivery = async () => {
+    try {
+      await navigator.clipboard.writeText(delivery);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const handleError = (caught: unknown, current: Gift) => {
     if (!(caught instanceof GiftApiError)) {
@@ -206,6 +237,19 @@ export function GiftSheet({ gift, token, onClose, onGiftChange, onStale }: Props
                 {storeUrl ? (
                   <>
                     <p>Agora é só comprar na loja. Depois, volte aqui e confirme.</p>
+                    {delivery ? (
+                      <div className={styles.delivery}>
+                        <p className={styles.deliveryLabel}>Entregar em</p>
+                        <p>{delivery}</p>
+                        <button
+                          type="button"
+                          className={styles.copy}
+                          onClick={() => void copyDelivery()}
+                        >
+                          {copied ? "Endereço copiado" : "Copiar endereço"}
+                        </button>
+                      </div>
+                    ) : null}
                     <Button href={storeUrl}>Ir para a loja</Button>
                   </>
                 ) : (
