@@ -305,7 +305,8 @@ export const weddingData = {
     intro:
       "A presença de vocês já é o maior presente. Se quiserem nos presentear, escolham um item da lista.",
     /** Endereço do Apps Script publicado (apps-script/Code.gs). Veja o DEPLOY.md. */
-    apiUrl: "" as string,
+    apiUrl:
+      "https://script.google.com/macros/s/AKfycbx_v__8B5q7auaVjyEsgbIhB9-yBkzJ_BFHB-oYxsKYnQMDledPPM_Lct_RKmWh-tZZ/exec" as string,
   },
 
   rsvp: {
