@@ -9,7 +9,7 @@ export function Couple() {
     <section className={`section ${styles.section}`}>
       <FadeIn>
         <header className={styles.header}>
-          <h2>Sobre nós</h2>
+          <h2>Os noivos</h2>
           <span className="ornament" />
         </header>
       </FadeIn>

@@ -8,30 +8,34 @@ import { Gallery } from "./components/sections/Gallery";
 import { Venue } from "./components/sections/Venue";
 import { Schedule } from "./components/sections/Schedule";
 import { RSVP } from "./components/sections/RSVP";
+import { useHashScroll } from "./hooks/useHashScroll";
 import { Gifts } from "./components/sections/Gifts";
-import { DressCode } from "./components/sections/DressCode";
 import { FAQ } from "./components/sections/FAQ";
 import { Closing } from "./components/sections/Closing";
 import { Seo } from "./seo";
 import { RsvpBar } from "./components/ui/RsvpBar";
 
 export default function App() {
+  useHashScroll();
+
   return (
     <>
       <Seo />
+      <a className="skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
       <Navbar />
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
         <Countdown />
         <Venue />
         <Schedule />
         <RSVP />
         <Gifts />
-        <DressCode />
-        <Story />
-        <Gallery />
-        <Couple />
         <FAQ />
+        <Story />
+        <Couple />
+        <Gallery />
         <Closing />
       </main>
       <Footer />

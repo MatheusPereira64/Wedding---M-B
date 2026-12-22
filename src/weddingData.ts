@@ -6,8 +6,10 @@ export type NavId =
   | "galeria"
   | "local"
   | "programacao"
+  | "traje"
   | "rsvp"
-  | "presentes";
+  | "presentes"
+  | "duvidas";
 
 export type StoryMilestone = {
   year: string;
@@ -32,6 +34,8 @@ export type ScheduleItem = {
 export type FaqItem = {
   question: string;
   answer: string;
+  /** Seção com os detalhes, para a resposta não repetir o que já está lá. */
+  link?: { id: NavId; label: string };
 };
 
 export type RsvpPayload = {
@@ -87,8 +91,6 @@ export const weddingData = {
       "Estacionamento disponível no local. Recomendamos chegar com antecedência para maior comodidade.",
     accessibility:
       "O espaço conta com acesso facilitado. Em caso de necessidades específicas, avise na confirmação de presença.",
-    extra:
-      "O convite é pessoal e intransferível. Em caso de dúvidas, utilize o formulário de confirmação.",
   },
 
   dressCode: {
@@ -96,9 +98,9 @@ export const weddingData = {
     intro:
       "Pedimos um visual elegante, confortável para a celebração e alinhado à atmosfera romântica da noite.",
     tips: [
-      "Tons sóbrios e paleta burgundy, dourado ou marfim combinam com a festa.",
-      "Evite branco, off-white e vestidos muito próximos ao tom do vestido da noiva.",
-      "Salto e paletó são bem-vindos, mas o mais importante é se sentir bem.",
+      "Tons sóbrios, burgundy e dourado combinam com a festa.",
+      "Evite branco, off-white e tons próximos ao vestido da noiva.",
+      "O clima de Manaus pede tecidos leves. Salto e paletó são bem-vindos, mas o mais importante é se sentir bem.",
     ],
   },
 
@@ -233,32 +235,37 @@ export const weddingData = {
     {
       question: "Posso levar acompanhante?",
       answer:
-        "Não. O casamento é por convite, e cada convite vale apenas para as pessoas nomeadas nele.",
+        "Não. O convite é pessoal e vale apenas para as pessoas nomeadas nele. Se tiver dúvida, escreva nas observações da confirmação.",
+      link: { id: "rsvp", label: "Ir para a confirmação" },
     },
     {
       question: "Existe estacionamento no local?",
       answer:
-        "Sim. A Maison Myrla Eventos oferece estacionamento. Chegue com alguns minutos de antecedência para se acomodar com calma.",
+        "Sim, a Maison Myrla Eventos oferece estacionamento.",
+      link: { id: "local", label: "Ver endereço e mapa" },
     },
     {
-      question: "Qual o dress code?",
-      answer:
-        "Social / esporte fino. Evite branco e tons muito claros. O clima de Manaus pede tecidos leves, sem perder a elegância.",
+      question: "Qual é o traje?",
+      answer: "Social / esporte fino.",
+      link: { id: "traje", label: "Ver dicas de traje" },
     },
     {
       question: "Qual horário devo chegar?",
       answer:
-        "A cerimônia começa às 18:00 e a celebração tem duração de 5 horas. Pedimos que cheguem até 17:40 para que todos estejam acomodados.",
+        "Pedimos que cheguem até 17:40, para que todos estejam acomodados quando a cerimônia começar, às 18:00.",
+      link: { id: "programacao", label: "Ver a programação" },
     },
     {
       question: "Como confirmar minha presença?",
       answer:
-        "Use o formulário de confirmação de presença nesta página. Leva menos de um minuto e nos ajuda muito na organização.",
+        "Pelo formulário desta página. Leva menos de um minuto e nos ajuda muito na organização.",
+      link: { id: "rsvp", label: "Confirmar presença" },
     },
     {
       question: "Existe lista de presentes?",
       answer:
-        "Sim. A lista fica na seção de presentes deste site, com o link de cada item.",
+        "Sim, com o link de cada item.",
+      link: { id: "presentes", label: "Ver a lista" },
     },
   ] satisfies FaqItem[],
 
@@ -287,13 +294,15 @@ export const weddingData = {
       "Obrigado por responder. Estamos muito felizes em compartilhar esse dia com você.",
   },
 
+  /** Na ordem em que as seções aparecem na página (o menu ativo depende disso). */
   nav: [
-    { id: "inicio", label: "Início" },
     { id: "local", label: "Local" },
     { id: "programacao", label: "Programação" },
+    { id: "traje", label: "Traje" },
     { id: "rsvp", label: "Confirmar presença" },
     { id: "presentes", label: "Presentes" },
-    { id: "historia", label: "Nossa História" },
+    { id: "duvidas", label: "Dúvidas" },
+    { id: "historia", label: "Nossa história" },
     { id: "galeria", label: "Galeria" },
   ] satisfies { id: NavId; label: string }[],
 

@@ -12,16 +12,14 @@ Guia completo de publicação: [`DEPLOY.md`](DEPLOY.md).
 
 1. **Hero** — foto, nomes, data e atalhos para RSVP e detalhes  
 2. **Contagem regressiva** — até o dia 26/03/2027  
-3. **Nossa história** — timeline do casal  
-4. **Os noivos** — foto e texto de cada um  
-5. **Galeria** — grid com lightbox  
-6. **Local** — endereço, mapa e “Como chegar”  
-7. **Programação** — cerimônia, recepção, jantar, festa e encerramento  
-8. **RSVP** — formulário de confirmação (e-mail via EmailJS em produção)  
-9. **Presentes** — links das listas + PIX  
-10. **Dress code** — social / esporte fino  
-11. **FAQ**  
-12. **Mensagem final** e rodapé  
+3. **Local** — endereço, mapa, Waze e “Salvar na agenda”  
+4. **Programação** — cerimônia, recepção, jantar, festa, encerramento e o traje  
+5. **RSVP** — formulário de confirmação (e-mail via EmailJS em produção)  
+6. **Presentes** — vitrine com reserva ligada à planilha + PIX  
+7. **Dúvidas** — respostas curtas com atalho para a seção que tem os detalhes  
+8. **Nossa história** e **Os noivos** — timeline, foto e texto de cada um  
+9. **Galeria** — grid com lightbox  
+10. **Mensagem final** e rodapé (com o acesso à área dos noivos)  
 
 ## Como rodar
 

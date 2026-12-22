@@ -1,5 +1,6 @@
 import { weddingData, type ScheduleItem } from "../../weddingData";
 import { FadeIn } from "../ui/FadeIn";
+import { DressCode } from "./DressCode";
 import styles from "./Schedule.module.css";
 
 function Icon({ name }: { name: ScheduleItem["icon"] }) {
@@ -84,6 +85,7 @@ export function Schedule() {
           </li>
         ))}
       </ol>
+      <DressCode />
     </section>
   );
 }
