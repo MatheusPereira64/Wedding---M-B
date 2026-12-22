@@ -12,13 +12,15 @@ const units = [
 
 export function Countdown() {
   const value = useCountdown(weddingData.dateISO);
+  const end = new Date(weddingData.dateISO).getTime() + weddingData.durationHours * 3_600_000;
+  const celebrating = Date.now() < end;
 
   return (
     <section id="countdown" className={`section ${styles.section}`}>
       <FadeIn>
         {value.arrived ? (
           <p className={styles.arrived}>
-            Hoje é o nosso grande dia! <span aria-hidden>❤️</span>
+            {celebrating ? "Chegou o nosso grande dia!" : "Obrigado por celebrar com a gente."}
           </p>
         ) : (
           <>
