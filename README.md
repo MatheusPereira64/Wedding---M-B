@@ -1,152 +1,196 @@
-# Matheus & Brena — site de casamento
+# Matheus & Brena
 
-Convite digital do casamento de **Matheus e Brena**, em **26 de março de 2027**, na **Maison Myrla Eventos** (Manaus - AM).
+Convite digital do casamento de **Matheus e Brena**, em **26 de março de 2027**, na **Maison Myrla Eventos**, em Manaus.
 
-A página é um site único, mobile-first, com visual editorial (burgundy, ouro e marfim). O convidado encontra rápido quem casa, quando, onde, como confirmar presença e como presentear.
+O convidado descobre quando e onde é a festa, confirma presença e escolhe um presente, sem instalar nada e sem criar conta.
 
-**Site (GitHub Pages):** [https://matheuspereira64.github.io/Wedding---M-B/](https://matheuspereira64.github.io/Wedding---M-B/)
+**[Abrir o site](https://matheuspereira64.github.io/Wedding---M-B/)**
 
-Guia completo de publicação: [`DEPLOY.md`](DEPLOY.md).
+[![Página inicial do site, com os nomes do casal, a data e o botão de confirmar presença](.github/images/inicio.jpg)](https://matheuspereira64.github.io/Wedding---M-B/)
+
+## Índice
+
+- [O que o site tem](#o-que-o-site-tem)
+- [Como a lista de presentes funciona](#como-a-lista-de-presentes-funciona)
+- [Como rodar no computador](#como-rodar-no-computador)
+- [Como mudar o conteúdo](#como-mudar-o-conteúdo)
+- [Como publicar](#como-publicar)
+- [Confirmação de presença](#confirmação-de-presença)
+- [Área dos noivos](#área-dos-noivos)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [O que ainda falta](#o-que-ainda-falta)
 
 ## O que o site tem
 
-1. **Hero** — foto, nomes, data e atalhos para RSVP e detalhes  
-2. **Contagem regressiva** — até o dia 26/03/2027  
-3. **Local** — endereço, mapa, Google Maps e “Salvar na agenda”  
-4. **Programação** — cerimônia, recepção, jantar, festa, encerramento e o traje, com as paletas dos padrinhos  
-5. **RSVP** — formulário de confirmação (e-mail via EmailJS em produção)  
-6. **Presentes** — vitrine com reserva ligada à planilha + PIX  
-7. **Dúvidas** — respostas curtas com atalho para a seção que tem os detalhes  
-8. **Nossa história** e **Os noivos** — timeline, foto e texto de cada um  
-9. **Galeria** — grid com lightbox  
-10. **Mensagem final** e rodapé (com o acesso à área dos noivos)  
+| Seção | O que o convidado encontra |
+|-------|----------------------------|
+| **Início** e contagem | Nomes, data, local e quanto falta para o dia |
+| **Local** | Endereço, mapa, rota no Google Maps e "Salvar na agenda" |
+| **Programação** e traje | Horários da noite, dicas de roupa e as paletas de madrinhas e padrinhos |
+| **Confirmar presença** | Formulário curto, com prazo até 11 de março de 2027 |
+| **Presentes** | Vitrine com fotos, filtros e reserva |
+| **Dúvidas** | Respostas curtas, com atalho para a seção que tem os detalhes |
+| **Nossa história**, os noivos e galeria | Linha do tempo, retratos e fotos |
 
-## Como rodar
+### No computador
 
-Precisa de Node.js 20 ou superior.
+| Local | Traje |
+|-------|-------|
+| ![Seção Local, com endereço, botão do Google Maps e mapa](.github/images/local.jpg) | ![Seção Traje, com as paletas de cores de madrinhas e padrinhos](.github/images/traje.jpg) |
+
+| Presentes | Confirmar presença |
+|-----------|--------------------|
+| ![Vitrine de presentes, com filtros por categoria e fotos dos produtos](.github/images/presentes.jpg) | ![Formulário de confirmação de presença, com o prazo em destaque](.github/images/confirmar.jpg) |
+
+### No celular
+
+A maioria dos convidados abre pelo celular, então o site é pensado primeiro para ele.
+
+| Início | Presentes | Reserva | Dúvidas |
+|--------|-----------|---------|---------|
+| ![Página inicial no celular](.github/images/celular-inicio.jpg) | ![Lista de presentes no celular](.github/images/celular-presentes.jpg) | ![Painel para reservar um presente no celular](.github/images/celular-reserva.jpg) | ![Dúvidas frequentes no celular](.github/images/celular-duvidas.jpg) |
+
+## Como a lista de presentes funciona
+
+A lista fica em uma planilha do Google, que os noivos editam normalmente. Um script do Google (Apps Script) liga a planilha ao site:
+
+```mermaid
+flowchart LR
+  QR[QR Code do convite] --> Aba[Aba de entrada da planilha]
+  Aba --> Site[Vitrine no site]
+  Site -->|reserva, compra ou desiste| Script[Apps Script]
+  Script -->|status e nome| Planilha[(Planilha dos noivos)]
+  Planilha -->|itens, preços e status| Script
+  Script --> Site
+```
+
+1. O convidado escolhe um item, informa o nome e reserva.
+2. A planilha recebe o status **Reservado** e o nome da pessoa.
+3. O site mostra o endereço de entrega e o link da loja. Itens sem link são oferecidos por PIX.
+4. Depois de comprar, ele toca em **Já comprei**, e o status muda para **Comprado**.
+
+**Cuidados que o script toma**
+
+- Duas pessoas não conseguem reservar o mesmo item: cada gravação trava a planilha por um instante.
+- Só quem fez a reserva pode confirmar ou desistir, no mesmo aparelho e navegador.
+- Os nomes dos convidados não são enviados ao site.
+- O endereço de entrega não está neste repositório, que é público. Ele fica nas propriedades do script e só é enviado a quem tem uma reserva.
+
+> [!IMPORTANT]
+> O site rodando no computador usa a **planilha de verdade**. Se reservar algo para testar, use **Desistir da reserva** em seguida.
+
+O dia a dia da lista e a publicação do script estão no [DEPLOY.md](DEPLOY.md#5-lista-de-presentes).
+
+## Como rodar no computador
+
+Precisa do [Node.js](https://nodejs.org) 20.19 ou superior.
 
 ```bash
 npm install
-cp .env.example .env   # opcional: preencha EmailJS para testar o e-mail
 npm run dev
 ```
 
-Isso sobe os dois serviços:
+O site abre em http://localhost:5173. O comando também sobe uma API local em http://localhost:8787, usada só para testar a confirmação de presença sem enviar e-mail.
 
-| Serviço   | Endereço                 |
-|-----------|--------------------------|
-| Site      | http://localhost:5173    |
-| API       | http://localhost:8787    |
+| Comando | O que faz |
+|---------|-----------|
+| `npm run dev` | Site e API local |
+| `npm run dev:web` | Só o site |
+| `npm run dev:api` | Só a API local |
+| `npm run build` | Confere os tipos e gera a versão de produção em `docs/` |
+| `npm run preview` | Abre a versão de produção gerada |
 
-No desenvolvimento, o Vite encaminha `/api` para a API.
+As variáveis de ambiente são opcionais. Para usá-las, copie o [`.env.example`](.env.example) para `.env`:
 
-Outros comandos:
-
-```bash
-npm run dev:web   # só o frontend
-npm run dev:api   # só o backend
-npm run build     # build de produção → pasta docs/
-npm run preview   # preview do build (base /Wedding---M-B/)
-```
-
-## GitHub Pages
-
-O workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) faz `npm ci`, `npm run build` e publica `docs/` automaticamente em cada push na `main`.
-
-1. **Settings → Pages** — use **GitHub Actions**, ou branch `main` com pasta **`/docs`** (nunca a raiz `/`). Ver [`DEPLOY.md`](DEPLOY.md).
-2. Secrets (Actions) com EmailJS — ver [`.env.example`](.env.example) e [`DEPLOY.md`](DEPLOY.md)
-
-## Onde personalizar
-
-Quase todo o conteúdo do casamento fica em um arquivo:
-
-**[`src/weddingData.ts`](src/weddingData.ts)**
-
-Altere ali:
-
-- nomes, bios e fotos dos noivos  
-- data, horário e fuso (`America/Manaus`)  
-- local, endereço e texto de estacionamento / acessibilidade  
-- história, galeria, programação e FAQ  
-- chave PIX, nome e imagem do QR (se quiser usar um QR pronto)  
-- textos do RSVP e da seção de presentes  
-
-### Lista de presentes
-
-A base é a planilha do Google, e o site lê e grava nela por um Apps Script ([`apps-script/Code.gs`](apps-script/Code.gs)). Itens, valores, links e status são editados na própria planilha. A publicação está no [DEPLOY.md](DEPLOY.md#5-lista-de-presentes).
-
-O QR Code no fim da vitrine abre a própria vitrine no celular. Se `gifts.apiUrl` em `src/weddingData.ts` ficar vazio, o site mostra no lugar o QR Code e o botão da planilha, cujo endereço está em [`server/data/gifts.json`](server/data/gifts.json).
-
-### Confirmações de presença (RSVP)
-
-O formulário envia nome, e-mail, telefone, presença (sim/não) e observações.
-
-| Ambiente | Como funciona |
+| Variável | Para que serve |
 |----------|----------------|
-| **GitHub Pages** | EmailJS no browser → e-mail para `matheuspereira6464@gmail.com` |
-| **Local sem EmailJS** | `POST /api/rsvp` no Express → `server/data/rsvps.json` |
-| **Local com EmailJS** | Mesmo fluxo de produção (e-mail) |
+| `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY` | Enviar a confirmação de presença por e-mail |
+| `VITE_GIFTS_API_URL` | Usar outro endereço para a lista de presentes durante os testes |
 
-Variáveis (nunca commitadas — só `.env` / GitHub Secrets):
+## Como mudar o conteúdo
 
-- `VITE_EMAILJS_SERVICE_ID`
-- `VITE_EMAILJS_TEMPLATE_ID`
-- `VITE_EMAILJS_PUBLIC_KEY`
+| Para mudar | Onde |
+|------------|------|
+| Textos, data, local, programação, traje, dúvidas, prazo, história e galeria | [`src/weddingData.ts`](src/weddingData.ts) |
+| Itens, preços, links, fotos e status dos presentes | Planilha do Google, sem publicar o site de novo |
+| Endereço de entrega | Propriedades do script ([como fazer](DEPLOY.md#endereço-de-entrega)) |
+| Cores, letras e espaçamentos | [`src/styles/tokens.css`](src/styles/tokens.css) |
 
-O casamento é por convite, sem campo de acompanhantes.
+Se mudar a data ou o local, atualize também [`public/casamento.ics`](public/casamento.ics), o arquivo do "Salvar na agenda".
 
-Endpoints da API local (opcional em desenvolvimento):
+As regras visuais do projeto estão no [DESIGN.md](DESIGN.md).
 
-| Método | Rota          | Função                         |
-|--------|---------------|--------------------------------|
-| GET    | `/api/health` | API no ar                      |
-| POST   | `/api/rsvp`   | Grava uma confirmação          |
-| GET    | `/api/gifts`  | Devolve os links das listas    |
+| Cor | Código | Uso |
+|-----|--------|-----|
+| Burgundy | `#7A1F32` | Botões e destaques |
+| Ouro | `#C4A574` | Filetes e ornamentos |
+| Marfim | `#F7F4EC` | Fundo |
+| Vinho-escuro | `#2C181C` | Texto |
+
+Títulos em Playfair Display e textos em DM Sans.
+
+## Como publicar
+
+O trabalho acontece na branch `development`. Tudo o que entra na `main` é publicado sozinho no GitHub Pages, em cerca de um minuto, pelo workflow [`deploy-pages.yml`](.github/workflows/deploy-pages.yml). Mudanças só em arquivos `.md` não disparam a publicação.
+
+Em **Settings → Pages**, a origem precisa ser **GitHub Actions**. A pasta `docs/` deste repositório é uma cópia antiga e não é publicada.
+
+A configuração completa, com e-mail e lista de presentes, está no [DEPLOY.md](DEPLOY.md).
+
+## Confirmação de presença
+
+O formulário pede nome, telefone e se a pessoa vai. E-mail e observações são opcionais. O convite é pessoal, por isso não há campo de acompanhantes.
+
+| Onde | Para onde vai a resposta |
+|------|--------------------------|
+| Site publicado | E-mail dos noivos, pelo [EmailJS](https://www.emailjs.com) |
+| Computador, com EmailJS no `.env` | O mesmo e-mail |
+| Computador, sem EmailJS | `server/data/rsvps.json`, pela API local |
+
+<details>
+<summary>Rotas da API local</summary>
+
+| Método | Rota | Função |
+|--------|------|--------|
+| GET | `/api/health` | Confere se a API está no ar |
+| POST | `/api/rsvp` | Grava uma confirmação |
+| GET | `/api/gifts` | Devolve o endereço da planilha de presentes |
+
+</details>
 
 ## Área dos noivos
 
-Página separada em `admin.html` (acesso pelo cadeado no canto superior do site), para os noivos acompanharem as confirmações dos 80 convidados:
+Página separada em `admin.html`, com acesso pelo rodapé do site. Mostra quem respondeu, quem vai e quem falta, com busca, filtros, lembrete por WhatsApp e exportação em CSV.
 
-- **Visão geral:** quantos responderam, vão, não vão e estão pendentes, com divisão por lado e grupo, respostas recentes e observações.
-- **Convidados:** busca, filtros, link pessoal por convite, lembrete pelo WhatsApp, edição e exportação em CSV.
+> [!WARNING]
+> Hoje é **só uma demonstração**: os dados são fictícios, ficam no navegador e não se misturam com as confirmações reais. Login: `noivos@demo.local` / `convite2027`.
 
-Por enquanto é **só a camada de UI**, com dados fictícios salvos no navegador. Login de demonstração: `noivos@demo.local` / `convite2027`.
-
-O backend planejado é AWS: usuários no Cognito, dados no DynamoDB e hospedagem no Amplify. As telas leem tudo pelas interfaces `AuthService` e `InviteRepository` em [`src/admin/data.ts`](src/admin/data.ts). Para ligar a AWS, basta criar adaptadores que implementem essas interfaces e trocá-los nesse arquivo.
+O plano é ligar a AWS (Cognito, DynamoDB e Amplify). As telas leem tudo pelas interfaces `AuthService` e `InviteRepository`, em [`src/admin/data.ts`](src/admin/data.ts), então basta criar adaptadores novos e trocá-los nesse arquivo.
 
 ## Estrutura do projeto
 
 ```
 src/
-  weddingData.ts          conteúdo do casamento
-  admin/                  área dos noivos (UI com dados de exemplo)
-  api/                    RSVP (EmailJS + API) e presentes
+  weddingData.ts      conteúdo do casamento
   components/
-    layout/               navbar e rodapé
-    sections/             cada bloco da página
-    ui/                   botão, FAQ, lightbox, QR
-  styles/                 cores e estilos globais
-
-server/
-  src/                    Express (rotas, validação, gravação) — só local
-  data/gifts.json         links das listas
-  data/rsvps.json         confirmações locais (gerado ao usar a API)
-
-.github/workflows/        deploy GitHub Pages
-docs/                     saída do build (gerada no CI; não versionar)
+    layout/           menu e rodapé
+    sections/         cada seção da página
+    ui/               botão, dúvidas, fotos ampliadas, QR Code
+  api/                confirmação de presença e presentes
+  admin/              área dos noivos (demonstração)
+  hooks/              contagem, menu ativo e links diretos
+  styles/             cores e estilos globais
+apps-script/Code.gs   script que liga a planilha ao site
+public/               arquivos servidos como estão (agenda, ícone)
+server/               API local, só para desenvolvimento
+.github/workflows/    publicação automática
 ```
 
-## Visual
+**Tecnologias:** React 19, TypeScript e Vite no site; Google Apps Script e Planilhas na lista de presentes; EmailJS nas confirmações; Express na API local.
 
-- Fundo marfim `#F7F4EC`  
-- Texto vinho-escuro `#2C181C`  
-- Destaque burgundy `#7A1F32`  
-- Detalhes ouro `#C4A574`  
-- Títulos: Playfair Display  
-- Textos: DM Sans  
+## O que ainda falta
 
-As fotos atuais são placeholders. Troque as URLs em `weddingData.ts` pelas fotos reais do casal.
-
-## Stack
-
-React, TypeScript e Vite no frontend. EmailJS para RSVP em produção (Pages). Express no backend local, com dados em JSON. Tudo em um único repositório.
+- [ ] Trocar as fotos de banco de imagens pelas fotos do casal
+- [ ] Adicionar um WhatsApp para dúvidas
+- [ ] Completar as fotos de 15 presentes
+- [ ] Ligar a área dos noivos a dados reais

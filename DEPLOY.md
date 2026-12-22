@@ -8,21 +8,11 @@ O Vite gera o build em **`docs/`** com `base: '/Wedding---M-B/'`.
 
 ## 1. Ativar GitHub Pages (obrigatório)
 
-> **Causa do 404 `main.tsx`:** se **Source** estiver em “Deploy from a branch” com pasta **`/` (raiz)**, o Pages publica o `index.html` de desenvolvimento (`<script src="/src/main.tsx">`). O browser pede `https://matheuspereira64.github.io/src/main.tsx` → **404**. O workflow Actions até gera o build certo, mas a fonte ativa continua sendo a raiz.
+1. Abra [Settings → Pages](https://github.com/MatheusPereira64/Wedding---M-B/settings/pages).
+2. Em **Build and deployment → Source**, escolha **GitHub Actions**.
+3. Faça um push na `main` ou rode **Actions → Deploy GitHub Pages → Run workflow**.
 
-### Opção A — recomendada: GitHub Actions
-
-1. Abra [Settings → Pages](https://github.com/MatheusPereira64/Wedding---M-B/settings/pages)
-2. Em **Build and deployment → Source**, escolha **GitHub Actions** (não “Deploy from a branch”)
-3. Em **Actions → Deploy GitHub Pages**, rode **Run workflow** (ou faça um push na `main`)
-
-### Opção B — pasta `docs/` na branch
-
-1. Em **Settings → Pages → Source**, escolha **Deploy from a branch**
-2. Branch: `main` · Folder: **`/docs`** (não `/`)
-3. Salve. Em 1–2 minutos o site deve carregar o JS/CSS gerados pelo Vite.
-
-O workflow faz `vite build` → pasta `docs/` e, na opção A, publica só esse artefacto.
+> **Não use "Deploy from a branch".** Com essa opção, o GitHub também publica a pasta `docs/`, que é uma cópia antiga, a cada push. Os dois deploys competem, e o site pode voltar para a versão antiga. Com a raiz `/`, o site quebra com erro 404 em `main.tsx`.
 
 ## 2. Secrets do EmailJS (obrigatório para RSVP)
 
