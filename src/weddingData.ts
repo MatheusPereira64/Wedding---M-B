@@ -278,9 +278,9 @@ export const weddingData = {
       link: { id: "programacao", label: "Ver a programação" },
     },
     {
-      question: "Como confirmar minha presença?",
+      question: "Como e até quando confirmar minha presença?",
       answer:
-        "Pelo formulário desta página. Leva menos de um minuto e nos ajuda muito na organização.",
+        "Pelo formulário desta página, até 11 de março de 2027. Leva menos de um minuto e nos ajuda muito na organização.",
       link: { id: "rsvp", label: "Confirmar presença" },
     },
     {
@@ -312,6 +312,8 @@ export const weddingData = {
   rsvp: {
     title: "Você faz parte desse momento.",
     subtitle: "Confirme sua presença e nos ajude a preparar cada detalhe com carinho.",
+    /** 15 dias antes do casamento. */
+    deadline: "Confirme até 11 de março de 2027",
     successTitle: "Recebemos a sua confirmação.",
     successText:
       "Obrigado por responder. Estamos muito felizes em compartilhar esse dia com você.",

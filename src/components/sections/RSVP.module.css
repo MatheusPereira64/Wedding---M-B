@@ -9,6 +9,12 @@
   color: var(--color-text-muted);
 }
 
+.deadline {
+  margin-top: var(--space-3);
+  color: var(--color-burgundy);
+  font-weight: 500;
+}
+
 .form {
   max-width: 36rem;
   margin-inline: auto;

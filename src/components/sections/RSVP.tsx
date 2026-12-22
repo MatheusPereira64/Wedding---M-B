@@ -108,6 +108,7 @@ export function RSVP() {
           <h2>{weddingData.rsvp.title}</h2>
           <span className="ornament" />
           <p className={styles.sub}>{weddingData.rsvp.subtitle}</p>
+          <p className={styles.deadline}>{weddingData.rsvp.deadline}</p>
         </header>
       </FadeIn>
       <FadeIn>
